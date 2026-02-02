@@ -32,18 +32,26 @@ The project uses the following key dependencies:
    git clone https://github.com/VenkatPrasad007/ecommerce-basic.git
    cd ecommerce-basic
 
+---
+
 Configure database in src/main/resources/application.properties:
 
-# properties
-spring.datasource.url=jdbc:mysql://localhost:3307/ecommerce
-spring.datasource.username=your_db_user
-spring.datasource.password=your_db_password
+# important create applications.properties file in src/main/resources folder and add below configurations
+spring.application.name=ecommerce
+#database Configuration
+spring.jpa.defer-datasource-initialization=true
+spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce
+spring.datasource.username=yourdbusername 
+spring.datasource.password=yourdbpassword
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
-spring.jpa.defer-datasource-initialization=true
 spring.sql.init.mode=always
-Build and run the project:
+server.servlet.context-path=/ecommerce
 
+---
+
+### Build and run the project:
 bash
 mvn clean install
 mvn spring-boot:run
